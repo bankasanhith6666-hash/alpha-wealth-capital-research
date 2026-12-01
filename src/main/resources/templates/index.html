@@ -1,218 +1,318 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alpha Wealth Capital Research</title>
-    <link rel="stylesheet" href="/css/style.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #071525;
-            color: white;
-        }
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 22px 8%;
-            background: #0b1e33;
-        }
-
-        .logo {
-            font-size: 23px;
-            font-weight: bold;
-            color: #d6b66b;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 25px;
-            font-size: 14px;
-        }
-
-        nav a:hover {
-            color: #d6b66b;
-        }
-
-        .hero {
-            min-height: 550px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 50px 20px;
-            background: linear-gradient(135deg, #071525, #142f4d);
-        }
-
-        .hero h1 {
-            font-size: 48px;
-            max-width: 850px;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 span {
-            color: #d6b66b;
-        }
-
-        .hero p {
-            color: #c4ced9;
-            font-size: 18px;
-            max-width: 650px;
-            line-height: 1.7;
-        }
-
-        .btn {
-            display: inline-block;
-            margin-top: 30px;
-            padding: 15px 30px;
-            background: #d6b66b;
-            color: #071525;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 4px;
-        }
-
-        .section {
-            padding: 70px 8%;
-            text-align: center;
-        }
-
-        .section h2 {
-            color: #d6b66b;
-            font-size: 32px;
-            margin-bottom: 20px;
-        }
-
-        .section p {
-            color: #c4ced9;
-            line-height: 1.8;
-            max-width: 750px;
-            margin: auto;
-        }
-
-        .services {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 25px;
-            margin-top: 35px;
-        }
-
-        .service-card {
-            background: #102943;
-            padding: 30px;
-            border: 1px solid #29415a;
-            border-radius: 8px;
-        }
-
-        .service-card h3 {
-            color: #d6b66b;
-            margin-bottom: 15px;
-        }
-
-        footer {
-            background: #0b1e33;
-            padding: 25px;
-            text-align: center;
-            color: #aab6c4;
-        }
-
-        @media (max-width: 700px) {
-            header {
-                flex-direction: column;
-                gap: 20px;
-            }
-
-            nav a {
-                margin: 8px;
-                display: inline-block;
-            }
-
-            .hero h1 {
-                font-size: 34px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 
 <body>
 
-<header>
-    <img src="/images/alpha-wealth-logo.png"
-     alt="Alpha Wealth Capital Research"
-     class="company-logo">
-    <nav>
-        <a href="/">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</header>
+<header th:replace="~{fragments/header :: header}"></header>
 
 <section class="hero">
-    <h1>Smarter Insights. <span>Stronger Decisions.</span></h1>
+    <div class="hero-inner">
+        <div class="hero-content">
+            <h1>Smarter Insights. <span>Stronger Decisions.</span></h1>
 
-    <p>
-        Alpha Wealth Capital Research provides market research,
-        financial insights and analytical perspectives to help
-        investors make informed decisions.
-    </p>
+            <p>
+                Alpha Wealth Capital Research provides market research,
+                financial insights and analytical perspectives to help
+                investors make informed decisions.
+            </p>
 
-    <a href="#services" class="btn">Explore Our Services</a>
-</section>
-
-<section class="section" id="about">
-    <h2>About Alpha Wealth</h2>
-
-    <p>
-        We aim to make financial research and market analysis
-        accessible through structured insights, research-driven
-        perspectives and professional service.
-    </p>
-</section>
-
-<section class="section" id="services">
-    <h2>Our Services</h2>
-
-    <div class="services">
-
-        <div class="service-card">
-            <h3>Market Research</h3>
-            <p>Research and analysis of market trends and developments.</p>
+            <a href="#services" class="btn">Explore Our Services</a>
         </div>
 
-        <div class="service-card">
-            <h3>Technical Analysis</h3>
-            <p>Chart-based analysis of price movements and market patterns.</p>
+        <div class="hero-media">
+            <div class="media-frame media-square">
+                <img th:src="@{/images/home-wealth-growth.webp}"
+                     alt="Stacked coins with growing plants representing structured wealth planning and financial research">
+            </div>
         </div>
-
-        <div class="service-card">
-            <h3>Investment Insights</h3>
-            <p>Research-based information to support informed financial decisions.</p>
-        </div>
-
     </div>
 </section>
 
-<section class="section" id="contact">
+<section class="section" id="services">
+    <div class="container">
+        <span class="section-tag">Research &amp; Coverage</span>
+        <h2>Our Services</h2>
+        <p>
+            Structured market research and educational perspectives across trading strategies,
+            investment instruments, and planning horizons.
+        </p>
+
+        <div class="service-groups">
+            <div class="service-group">
+                <h3 class="service-group-title">Trading</h3>
+                <div class="services-grid services-grid-2">
+                    <div class="service-card">
+                        <span class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="3 17 9 11 13 15 21 7"></polyline>
+                                <polyline points="14 7 21 7 21 14"></polyline>
+                            </svg>
+                        </span>
+                        <h3>Intraday Trading</h3>
+                        <p>Structured market-session analysis of price action, volume activity, and key technical levels for same-day market participants.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <span class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                                <path d="M10 6.5h7.5v7.5"></path>
+                                <path d="M14 17.5H6.5V10"></path>
+                            </svg>
+                        </span>
+                        <h3>Futures &amp; Options (F&amp;O)</h3>
+                        <p>Derivatives research covering contract structure, open interest trends, implied volatility, and risk considerations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-group">
+                <h3 class="service-group-title">Investment Products</h3>
+                <div class="services-grid services-grid-4">
+                    <div class="service-card">
+                        <span class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21 12a9 9 0 1 1-9-9v9z"></path>
+                                <path d="M15 3.5A9 9 0 0 1 20.5 9H15z"></path>
+                            </svg>
+                        </span>
+                        <h3>Mutual Funds</h3>
+                        <p>Comparative analysis of fund categories, portfolio composition, expense structures, and historical risk profiles.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <span class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 21h18"></path>
+                                <path d="M5 21V7l7-4 7 4v14"></path>
+                                <path d="M9 21v-6h6v6"></path>
+                            </svg>
+                        </span>
+                        <h3>IPO</h3>
+                        <p>Analytical reviews of public issue filings, business fundamentals, offer structures, and broader sector context.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <span class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                            </svg>
+                        </span>
+                        <h3>Commodity</h3>
+                        <p>Research on metals, energy, and agricultural markets shaped by global supply, demand, and macroeconomic drivers.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <span class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                                <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"></path>
+                            </svg>
+                        </span>
+                        <h3>Systematic Investment Plan (SIP)</h3>
+                        <p>Educational insights on disciplined, periodic investing approaches designed to navigate changing market cycles.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-group">
+                <h3 class="service-group-title">Investment Horizons</h3>
+                <div class="services-grid services-grid-3">
+                    <div class="service-card">
+                        <span class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <polyline points="12 7 12 12 15 14"></polyline>
+                            </svg>
+                        </span>
+                        <h3>Short-Term Investment</h3>
+                        <p>Research examining near-term market catalysts, liquidity conditions, and tactical asset positioning.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <span class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                        </span>
+                        <h3>Mid-Term Investment</h3>
+                        <p>Balanced evaluation of business cycles, sector momentum, and medium-horizon portfolio alignment.</p>
+                    </div>
+
+                    <div class="service-card">
+                        <span class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <polyline points="9 12 11 14 15 10"></polyline>
+                            </svg>
+                        </span>
+                        <h3>Long-Term Investment</h3>
+                        <p>Fundamental research focused on business durability, structural industry shifts, and patient capital planning.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt" id="market-research">
+    <div class="container">
+        <div class="split-layout">
+            <div class="split-media">
+                <div class="media-frame media-square media-crop-bull">
+                    <img th:src="@{/images/stock-market-bull.webp}"
+                         alt="Bronze charging bull in front of an equity exchange building symbolizing stock market research">
+                </div>
+            </div>
+
+            <div class="split-content">
+                <span class="section-tag">Equity Perspectives</span>
+                <h2>Stock Market Research</h2>
+                <p>
+                    Evaluating equity markets requires disciplined observation of market structure,
+                    sector rotation, and macroeconomic indicators rather than reactive decisions.
+                </p>
+                <p>
+                    Our research focuses on price behavior, market breadth, and company fundamentals
+                    to help participants assess both opportunities and risks with greater clarity.
+                </p>
+                <ul class="feature-list">
+                    <li>Structured tracking of market indices and sector trends</li>
+                    <li>Objective technical and fundamental context</li>
+                    <li>Risk-aware analysis across varying market conditions</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="financial-analysis">
+    <div class="container">
+        <span class="section-tag">Research Methodology</span>
+        <h2>Financial Information &amp; Analytical Research</h2>
+        <p>
+            Clear financial analysis organizes market data into practical information, helping
+            investors evaluate trade-offs and keep decisions aligned with their objectives.
+        </p>
+
+        <div class="grid-2">
+            <div class="visual-card">
+                <div class="visual-card-media">
+                    <img th:src="@{/images/financial-information-analysis.webp}"
+                         alt="Laptop displaying stock candlestick chart alongside printed financial reports">
+                </div>
+                <div class="visual-card-body">
+                    <h3>Data-Driven Market Analysis</h3>
+                    <p>
+                        Reviewing market charts, financial metrics, and macroeconomic developments
+                        to deliver clear, structured research insights.
+                    </p>
+                </div>
+            </div>
+
+            <div class="visual-card">
+                <div class="visual-card-media media-crop-top">
+                    <img th:src="@{/images/financial-advisory.webp}"
+                         alt="Analysts reviewing portfolio charts and investment strategy documents">
+                </div>
+                <div class="visual-card-body">
+                    <h3>Strategy &amp; Portfolio Perspectives</h3>
+                    <p>
+                        Examining asset allocation, portfolio diversification, and risk exposure
+                        principles to support informed financial decision-making.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt" id="investment-goals">
+    <div class="container">
+        <span class="section-tag">Structured Planning</span>
+        <h2>Your Goals. <span>Your Investment Journey.</span></h2>
+        <p>
+            Every financial objective has its own timeline and risk tolerance. Thoughtful planning
+            helps align investment decisions with evolving personal milestones.
+        </p>
+
+        <div class="grid-2">
+            <div class="visual-card">
+                <div class="visual-card-media media-crop-edges">
+                    <img th:src="@{/images/goals-buy-plan-achieve.webp}"
+                         alt="Wooden blocks labeled Buy, Plan, and Achieve in front of a market chart">
+                </div>
+                <div class="visual-card-body">
+                    <h3>Plan with Discipline</h3>
+                    <p>
+                        Establish clear priorities, review time horizons, and follow a structured
+                        decision process before allocating capital.
+                    </p>
+                </div>
+            </div>
+
+            <div class="visual-card">
+                <div class="visual-card-media">
+                    <img th:src="@{/images/investment-goals-mountain.webp}"
+                         alt="Climber at a mountain summit at sunrise representing long-term financial planning">
+                </div>
+                <div class="visual-card-body">
+                    <h3>Stay Focused on the Horizon</h3>
+                    <p>
+                        Maintain perspective across market cycles by matching short-, mid-, and
+                        long-term choices to your individual financial goals.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="about">
+    <div class="container">
+        <div class="split-layout">
+            <div class="split-content">
+                <span class="section-tag">Who We Are</span>
+                <h2>About Alpha Wealth</h2>
+                <p>
+                    We aim to make financial research and market analysis
+                    accessible through structured insights, research-driven
+                    perspectives and professional service.
+                </p>
+            </div>
+
+            <div class="split-media">
+                <div class="media-frame media-square">
+                    <img th:src="@{/images/financial-team-analysis.webp}"
+                         alt="Financial analysts collaborating over charts, planning, and risk management reports">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt" id="contact">
     <h2>Contact Us</h2>
     <p>Connect with Alpha Wealth Capital Research for business enquiries.</p>
     <a href="mailto:info@yourdomain.com" class="btn">Email Us</a>
 </section>
 
-<footer>
-    © 2026 Alpha Wealth Capital Research. All Rights Reserved.
-</footer>
+<footer th:replace="~{fragments/footer :: footer}"></footer>
 
 </body>
 </html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header">
+    <img th:src="@{/images/alpha-wealth-logo.png}"
+         alt="Alpha Wealth Capital Research"
+         class="company-logo">
+    <nav>
+        <a th:href="@{/}" th:classappend="${activePage == 'home'} ? 'active'">Home</a>
+        <a th:href="@{/about}" th:classappend="${activePage == 'about'} ? 'active'">About</a>
+        <a th:href="@{/#services}" th:classappend="${activePage == 'services'} ? 'active'">Services</a>
+        <a th:href="@{/contact}" th:classappend="${activePage == 'contact'} ? 'active'">Contact</a>
+    </nav>
+</header>
+</body>
+</html>
+
