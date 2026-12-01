@@ -1,0 +1,42 @@
+
+/* Company Logo */
+.company-logo {
+    width: 360px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* Header */
+header {
+    background: #071525;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+/* Navigation */
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #d6b66b;
+}
+
+/* Mobile Responsive */
+@media (max-width: 700px) {
+    .company-logo {
+        width: 260px;
+    }
+
+    header {
+        justify-content: center;
+        gap: 15px;
+    }
+}

@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpha Wealth Capital Research</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #071525;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: #0b1e33;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #d6b66b;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #d6b66b;
+        }
+
+        .hero {
+            min-height: 550px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(135deg, #071525, #142f4d);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            max-width: 850px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #d6b66b;
+        }
+
+        .hero p {
+            color: #c4ced9;
+            font-size: 18px;
+            max-width: 650px;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: #d6b66b;
+            color: #071525;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        .section {
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .section h2 {
+            color: #d6b66b;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .section p {
+            color: #c4ced9;
+            line-height: 1.8;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .service-card {
+            background: #102943;
+            padding: 30px;
+            border: 1px solid #29415a;
+            border-radius: 8px;
+        }
+
+        .service-card h3 {
+            color: #d6b66b;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background: #0b1e33;
+            padding: 25px;
+            text-align: center;
+            color: #aab6c4;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav a {
+                margin: 8px;
+                display: inline-block;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <img src="/images/alpha-wealth-logo.png"
+     alt="Alpha Wealth Capital Research"
+     class="company-logo">
+    <nav>
+        <a href="/">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Smarter Insights. <span>Stronger Decisions.</span></h1>
+
+    <p>
+        Alpha Wealth Capital Research provides market research,
+        financial insights and analytical perspectives to help
+        investors make informed decisions.
+    </p>
+
+    <a href="#services" class="btn">Explore Our Services</a>
+</section>
+
+<section class="section" id="about">
+    <h2>About Alpha Wealth</h2>
+
+    <p>
+        We aim to make financial research and market analysis
+        accessible through structured insights, research-driven
+        perspectives and professional service.
+    </p>
+</section>
+
+<section class="section" id="services">
+    <h2>Our Services</h2>
+
+    <div class="services">
+
+        <div class="service-card">
+            <h3>Market Research</h3>
+            <p>Research and analysis of market trends and developments.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Technical Analysis</h3>
+            <p>Chart-based analysis of price movements and market patterns.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Investment Insights</h3>
+            <p>Research-based information to support informed financial decisions.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="contact">
+    <h2>Contact Us</h2>
+    <p>Connect with Alpha Wealth Capital Research for business enquiries.</p>
+    <a href="mailto:info@yourdomain.com" class="btn">Email Us</a>
+</section>
+
+<footer>
+    © 2026 Alpha Wealth Capital Research. All Rights Reserved.
+</footer>
+
+</body>
+</html>
